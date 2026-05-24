@@ -1,0 +1,44 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+using namespace std;
+
+// 17.1-17.2: Запис у файл та читання з нього
+void task17_1_17_2() {
+    cout << "--- 17.1-17.2 (Zapis ta chytannya) ---" << endl;
+    
+    // Запис (17.1)
+    ofstream fout("test.txt");
+    fout << "Kyrylo 19 95.5" << endl;
+    fout.close();
+    cout << "Dani zapysano u test.txt" << endl;
+
+    // Читання (17.2)
+    ifstream fin("test.txt");
+    string name; int age; float grade;
+    if(fin >> name >> age >> grade) {
+        cout << "Prochytano: " << name << " " << age << " " << grade << endl;
+    }
+    fin.close();
+}
+
+// 17.4: Дописування у кінець файлу
+void task17_4() {
+    cout << "\n--- 17.4 (Dopysuvannya u kinec) ---" << endl;
+    ofstream fout("test.txt", ios::app); // Режим ios::app (append)
+    fout << "Dodatkovyi zapis" << endl;
+    fout.close();
+    cout << "Dani dopysano u kinec faylu." << endl;
+}
+
+int main() {
+    int nomer;
+    cout << "Oberit (1 - 17.1-17.2, 2 - 17.4): ";
+    cin >> nomer;
+
+    if (nomer == 1) task17_1_17_2();
+    else if (nomer == 2) task17_4();
+    else cout << "Nevirniy nomer!" << endl;
+    return 0;
+}
